@@ -1,0 +1,131 @@
+{
+  "source_id": "physionet:wearable-device-dataset:STRESS/S01",
+  "source_rows": 2215,
+  "processed_rows": 2215,
+  "processing_complete": true,
+  "source_labels": {
+    "measured": 2215
+  },
+  "processed_labels": {
+    "measured": 2215
+  },
+  "chain_head": "ae6bbd3e16957308fccbf6ff18bfab4120aa6b956d70df1adf139638233311de",
+  "chain_and_signatures_valid": true,
+  "ring_buffer": {
+    "capacity": 256,
+    "retained_records": 256,
+    "first_retained_seq": 1960,
+    "last_seq": 2215,
+    "anchor_hash": "cd401852f6d36fde8f5d6f0d9bd57b7f87f972818d5adfbdd4d441002e62b9e0",
+    "evicted_records": 1959,
+    "append_checks": 2215,
+    "full_window_scans": 70,
+    "window_valid": true,
+    "note": "Полный JSONL архив сохраняется отдельно; кольцевой буфер содержит ограниченное окно последних блоков."
+  },
+  "public_key_sha256": "bbcfa69c6f056adcb70360d2167b274783cb488d9714a128b2ace57fb146fb41",
+  "public_key_pinned_out_of_band": false,
+  "rfc3161_timestamp": {
+    "protocol": "RFC 3161",
+    "tsa_url": "http://timestamp.digicert.com",
+    "message": "ASCII hex хеш последнего блока подписанного журнала",
+    "chain_head": "ae6bbd3e16957308fccbf6ff18bfab4120aa6b956d70df1adf139638233311de",
+    "nonce": "315598381436311874118562391147259194454",
+    "issued_at_utc": "2026-12-14T18:05:31+00:00",
+    "response_sha256": "1d70a0c2f061c412aeada80544cb44bbfcabb57a73d0540ffdbcce6de15ee941",
+    "verified": true,
+    "tsa_leaf_certificate_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
+    "tsa_trust_anchor_sha256": "33846b545a49c9be4903c60e01713c1bd4e4ef31ea65cd95d69e62794f30b941"
+  },
+  "tampering_cases": {
+    "подмена времени": {
+      "detected": true,
+      "issues": [
+        {
+          "seq": 2,
+          "code": "hash",
+          "message": "Содержимое блока изменено или хеш неверен"
+        },
+        {
+          "seq": 2,
+          "code": "signature",
+          "message": "Подпись Ed25519 неверна: InvalidSignature"
+        }
+      ]
+    },
+    "удаление участка журнала": {
+      "detected": true,
+      "issues": [
+        {
+          "seq": 2,
+          "code": "sequence",
+          "message": "Неверный номер записи или пропуск блока"
+        },
+        {
+          "seq": 2,
+          "code": "chain_link",
+          "message": "Хеш предыдущего блока не совпадает"
+        },
+        {
+          "seq": 3,
+          "code": "sequence",
+          "message": "Неверный номер записи или пропуск блока"
+        }
+      ]
+    },
+    "подмена чужими координатами": {
+      "detected": true,
+      "issues": [
+        {
+          "seq": 1,
+          "code": "hash",
+          "message": "Содержимое блока изменено или хеш неверен"
+        },
+        {
+          "seq": 1,
+          "code": "signature",
+          "message": "Подпись Ed25519 неверна: InvalidSignature"
+        }
+      ]
+    },
+    "повтор записи": {
+      "detected": true,
+      "issues": [
+        {
+          "seq": 3,
+          "code": "sequence",
+          "message": "Неверный номер записи или пропуск блока"
+        },
+        {
+          "seq": 3,
+          "code": "chain_link",
+          "message": "Хеш предыдущего блока не совпадает"
+        },
+        {
+          "seq": 4,
+          "code": "sequence",
+          "message": "Неверный номер записи или пропуск блока"
+        },
+        {
+          "seq": 5,
+          "code": "sequence",
+          "message": "Неверный номер записи или пропуск блока"
+        },
+        {
+          "seq": 6,
+          "code": "sequence",
+          "message": "Неверный номер записи или пропуск блока"
+        }
+      ]
+    }
+  },
+  "synthetic_event_examples": 4,
+  "limitations": [
+    "Реальный источник — измерения браслета Empatica E4 одного обезличенного участника стресс-сессии PhysioNet.",
+    "Заряд батареи и калибровка сенсоров отсутствуют в выгрузке; значение заряда null, калибровка unknown.",
+    "Геолокация, снятие браслета и ошибки синхронизации не измеряются набором; сценарий координат синтетический.",
+    "Критический стресс, снятие, геозона и сбой часов представлены отдельными synthetic_demo примерами, а не реальными показаниями участника.",
+    "Для юридического доверия отпечаток Ed25519 должен быть сохранён отдельно от журнала.",
+    "Цепочка доказывает неизменность после подписи, но не истинность исходного измерения."
+  ]
+}

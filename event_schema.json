@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:student-project:wearable-event:1",
+  "title": "JSON-LD-событие защищённого журнала браслета",
+  "type": "object",
+  "required": ["@context", "@type", "event_id", "timestamp", "sensor_id", "event_type", "payload", "calibration_status", "battery_level", "source_id", "source_label"],
+  "properties": {
+    "@context": {"type": "object", "description": "JSON-LD контекст терминов события"},
+    "@type": {"const": "WearableEvent"},
+    "event_id": {"type": "string", "format": "uri", "description": "Уникальный URI записи"},
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "Z$", "description": "Время источника в UTC, RFC 3339 с суффиксом Z"},
+    "sensor_id": {"type": "string", "description": "Идентификатор прибора или сенсора источника"},
+    "event_type": {"enum": ["sensor_reading", "geofence_violation", "bracelet_removed", "stress_critical", "time_sync_failure"]},
+    "payload": {"type": "object", "description": "Полезная нагрузка; формат зависит от типа события"},
+    "calibration_status": {"enum": ["valid", "expired", "unknown"], "description": "Статус калибровки; неизвестное состояние не домысливается"},
+    "battery_level": {"type": ["number", "null"], "minimum": 0, "maximum": 100, "description": "Заряд батареи в процентах или null, если источник его не выдаёт"},
+    "source_id": {"type": "string", "description": "Набор данных или система, откуда пришла запись"},
+    "source_label": {"type": "string", "description": "Метка происхождения значения, например measured или synthetic_demo"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+* text=auto
+*.csv -text
+*.tsr binary
+*.cer binary
+
+*.jsonl -text
+*.pdf binary

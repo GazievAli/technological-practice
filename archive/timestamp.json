@@ -1,0 +1,12 @@
+{
+  "protocol": "RFC 3161",
+  "tsa_url": "http://timestamp.digicert.com",
+  "message": "ASCII hex хеш последнего блока подписанного журнала",
+  "chain_head": "ae6bbd3e16957308fccbf6ff18bfab4120aa6b956d70df1adf139638233311de",
+  "nonce": "315598381436311874118562391147259194454",
+  "issued_at_utc": "2026-12-14T18:05:31+00:00",
+  "response_sha256": "1d70a0c2f061c412aeada80544cb44bbfcabb57a73d0540ffdbcce6de15ee941",
+  "verified": true,
+  "tsa_leaf_certificate_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
+  "tsa_trust_anchor_sha256": "33846b545a49c9be4903c60e01713c1bd4e4ef31ea65cd95d69e62794f30b941"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "event_type": "sensor_reading",
+    "meaning": "Измерения сенсоров браслета",
+    "source": "Empatica E4, S01, секундные значения",
+    "synthetic": false
+  },
+  {
+    "event_type": "geofence_violation",
+    "meaning": "Пересечение разрешённой геозоны",
+    "source": "Пример координат для проверки геозоны",
+    "synthetic_test_only": true
+  },
+  {
+    "event_type": "bracelet_removed",
+    "meaning": "Срабатывание датчика контакта при снятии браслета",
+    "source": "Пример сигнала ёмкостного датчика",
+    "synthetic_test_only": true
+  },
+  {
+    "event_type": "stress_critical",
+    "meaning": "Значение стресса достигло заданного порога",
+    "source": "Пример порогового значения индекса стресса",
+    "synthetic_test_only": true
+  },
+  {
+    "event_type": "time_sync_failure",
+    "meaning": "Нарушение синхронизации часов устройства",
+    "source": "Пример смещения часов устройства",
+    "synthetic_test_only": true
+  }
+]

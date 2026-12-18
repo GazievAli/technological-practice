@@ -1,0 +1,2 @@
+cryptography>=45,<52
+rfc3161ng==2.1.3
